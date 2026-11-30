@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Secrets
+.env
+secrets.h
+*.pem
+
+# Firmware build
+.pio/
+build/
+sdkconfig.old
+
+# Data (store large runs on the team Drive)
+data/raw/
+*.parquet
+*.sqlite
+*.db
+
+# KiCad backups
+*-backups/
+*.kicad_prl
+fp-info-cache
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

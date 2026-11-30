@@ -1,0 +1,9 @@
+category,item,qty,unit_cost_usd,total_usd,owner,status,notes
+nodes,"Zone nodes x5 (ESP32-C6, BME680, LD2410C, AM312 PIR, VEML7700; SCD40 in 2 zones; PCBs, power)",1,399.75,399.75,Evan/Amiran,to order,itemize before ordering
+metering,"Kasa KP125M 4-pack x2, INA226 x10, check meter",1,165.98,165.98,Ryan,to order,
+benchtop,"XPS foam, 12V PTC heaters + fans, servos, MOSFET drivers, LED strips, 12V supply, wiring",1,378.00,378.00,Evan/Ryan,to order,
+gateway,"Raspberry Pi 5 4GB, accessories, router",1,175.00,175.00,Jesse,to order,
+hvac_demo,24VAC thermostat relay demo,1,36.00,36.00,Ryan,to order,
+consumables,Solder/wire/connectors/fasteners,1,50.00,50.00,Evan,to order,
+services,"Poster printing, optional LLM API",1,70.00,70.00,Azra,later,
+contingency,15% contingency,1,191.21,191.21,,,

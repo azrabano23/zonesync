@@ -1,0 +1,49 @@
+# ZoneSync 4-zone benchtop description.
+# This file is the shared contract for zones, sensors, actuators and coupling.
+# Change by PR only, with everyone tagged. Evan owns the physical layout values.
+#
+#   +------+------+
+#   |  A   |  B   |
+#   +-door-+-door-+     2x2 grid of 1" XPS foam rooms
+#   |  C   |  D   |
+#   +------+------+
+
+zones: [A, B, C, D]
+
+# Sensed variables per zone (S = 6 x 4 = 24 in the design report).
+# CO2 (SCD40) is fitted in two zones only and is tracked as an extra signal,
+# not counted in S.
+sensors_per_zone: [temp, humidity, lux, mmwave_presence, pir_motion, power]
+extra_sensors:
+  co2: [A, D]          # placeholder: which zones get an SCD40
+
+# Actuators per zone (4 x 4 = 16) plus 3 servo doors = 19 (A in the report).
+actuators_per_zone: [heater, fan, led, plug]
+doors:
+  door_AB: [A, B]
+  door_AC: [A, C]
+  door_BD: [B, D]
+# Servo vent acting as a "window". Treated as a disturbance, not a planned
+# intervention, so it is not counted in A.
+disturbances:
+  vent: [A]
+
+# Physical coupling between zones. Used by the adjacency prior: a cross-zone
+# candidate edge is kept only if the two zones are coupled.
+coupling:
+  walls:               # shared walls (conduction)
+    - [A, B]
+    - [A, C]
+    - [B, D]
+    - [C, D]
+  duct:                # PLACEHOLDER until the duct layout is final (Evan)
+    - [A, B]
+
+# Validation protocol (from PolicyGRID / GRID)
+protocol:
+  screening_trials: 3
+  confirmatory_trials: 4
+  trial_minutes: 15          # average per trial incl. settling
+  min_gap_s: 300             # min time between interventions
+  stabilization_s: 600
+  alpha: 0.10
